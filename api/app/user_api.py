@@ -3,6 +3,7 @@ from app.schemas import CreateUserRequest, CreateUserResponse, GetUsersResponse,
 from app.db import DbSession  # Import the database session type for dependency injection.
 from fastapi import HTTPException, status  # Import FastAPI exception and HTTP status utilities.
 from sqlalchemy import text  # Import SQLAlchemy text for parameterized SQL statements.
+
 def user_api(app):
     # Register all user CRUD routes on the supplied FastAPI application.
     @app.post(
