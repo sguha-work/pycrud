@@ -1,0 +1,13 @@
+# Dependencies are installed inside the image, never copied from the host.
+node_modules/
+# Build output is produced inside the image.
+dist/
+# Local environment files must not leak into the image.
+.env
+.env.local
+# Version control metadata.
+.git/
+# Docker and documentation files are not needed for the build.
+Dockerfile
+.dockerignore
+README.md

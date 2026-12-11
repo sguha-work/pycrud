@@ -1,0 +1,58 @@
+# Docker Compose file that builds and runs the complete application (API + UI) with a single command.
+name: pycrud
+
+# Collection of containers that make up the application.
+services:
+  # Backend: FastAPI Greeting API.
+  api:
+    # Build the image from the Dockerfile located in the "api" folder.
+    build:
+      context: ./api
+    # Fixed image name so the built image is easy to identify.
+    image: greeting-api
+    # Fixed container name for easier use with "docker logs" / "docker exec".
+    container_name: greeting-api
+    # Map host port 3001 to container port 3001 (the browser calls the API through this port).
+    ports:
+      - "3001:3001"
+    # Runtime configuration passed to the API.
+    environment:
+      # Browser origins allowed to call the API (must include the URL where the UI is opened).
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+    # Periodically checks that the API answers requests (the image has no curl, so Python is used).
+    healthcheck:
+      # Requests the OpenAPI document; a non-2xx response or connection error marks the check as failed.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3001/openapi.json')"]
+      # Time between checks.
+      interval: 10s
+      # Maximum time a single check may take.
+      timeout: 5s
+      # Consecutive failures before the container is marked unhealthy.
+      retries: 5
+      # Grace period during startup in which failures are not counted.
+      start_period: 5s
+    # Restart automatically unless the container was stopped manually.
+    restart: unless-stopped
+
+  # Frontend: React UI served by Nginx.
+  ui:
+    # Build the image from the Dockerfile located in the "ui" folder.
+    build:
+      context: ./ui
+      # Build-time arguments; Vite bakes this value into the JavaScript bundle.
+      args:
+        # URL of the API as reachable from the user's BROWSER (host port 3001, not the internal Docker network).
+        VITE_API_BASE_URL: "http://localhost:3001"
+    # Fixed image name so the built image is easy to identify.
+    image: greeting-ui
+    # Fixed container name for easier use with "docker logs" / "docker exec".
+    container_name: greeting-ui
+    # Map host port 3000 to container port 3000 (open http://localhost:3000 in the browser).
+    ports:
+      - "3000:3000"
+    # Start the UI only after the API reports healthy.
+    depends_on:
+      api:
+        condition: service_healthy
+    # Restart automatically unless the container was stopped manually.
+    restart: unless-stopped

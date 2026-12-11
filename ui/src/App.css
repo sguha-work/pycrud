@@ -1,0 +1,102 @@
+/* Applies border-box sizing to every element so padding does not change the declared width. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page-wide defaults. */
+body {
+  /* Removes the default browser margin. */
+  margin: 0;
+  /* Uses the platform's native font for a clean look. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Light grey page background. */
+  background-color: #f3f4f6;
+  /* Dark grey default text colour. */
+  color: #1f2937;
+}
+
+/* Card that holds the heading, form and result label. */
+.container {
+  /* Limits the card width on large screens. */
+  max-width: 420px;
+  /* Centers the card horizontally and adds space above it. */
+  margin: 80px auto;
+  /* Inner spacing. */
+  padding: 32px;
+  /* White card background. */
+  background-color: #ffffff;
+  /* Rounded corners. */
+  border-radius: 12px;
+  /* Soft shadow to lift the card off the page. */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading inside the card. */
+.container h1 {
+  /* Removes the default top margin so spacing is controlled by the card padding. */
+  margin-top: 0;
+  /* Heading size. */
+  font-size: 1.6rem;
+}
+
+/* Form layout: stacks the label, input and button vertically. */
+.form {
+  display: flex;
+  flex-direction: column;
+  /* Space between the stacked elements. */
+  gap: 12px;
+}
+
+/* Text input styling. */
+.form input {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+/* Highlights the input when it has keyboard focus. */
+.form input:focus {
+  outline: 2px solid #2563eb;
+  border-color: transparent;
+}
+
+/* Submit button styling. */
+.form button {
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Slightly darker button on hover (only when enabled). */
+.form button:hover:enabled {
+  background-color: #1d4ed8;
+}
+
+/* Greyed-out look for the disabled button. */
+.form button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Label that shows the API response. */
+.result {
+  /* Reserves vertical space so the layout does not jump when text appears. */
+  min-height: 1.5em;
+  margin: 24px 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  /* Green colour for successful greetings. */
+  color: #047857;
+}
+
+/* Red colour used when the label shows an error message. */
+.result.error {
+  color: #b91c1c;
+}
