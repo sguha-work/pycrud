@@ -27,7 +27,7 @@ app = FastAPI(  # Creates the FastAPI application instance that holds all routes
 app.add_middleware(  # Registers the CORS middleware so browsers accept responses from this API.
     CORSMiddleware,  # The middleware class that adds the CORS headers to responses.
     allow_origins=ALLOWED_ORIGINS,  # Only the listed UI origins may call the API from a browser.
-    allow_methods=["POST", "OPTIONS"],  # Allows the POST endpoint and the browser's CORS preflight (OPTIONS) request.
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],  # Allows CRUD endpoints and browser CORS preflight requests.
     allow_headers=["Content-Type"],  # Allows the Content-Type header required for JSON request bodies.
 )  # Closes the add_middleware(...) call.
 

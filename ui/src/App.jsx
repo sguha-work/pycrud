@@ -3,11 +3,16 @@ import { useState } from "react";
 
 // Function that calls the Greeting API.
 import { fetchGreeting } from "./api/greetingApi.js";
+import UserPage from "./UserPage.jsx";
 
 /**
  * Single-page application: a form to enter a name and a label showing the API's greeting.
  */
 export default function App() {
+  if (window.location.pathname === "/user") {
+    return <UserPage />;
+  }
+
   // Holds the text currently typed into the name input.
   const [name, setName] = useState("");
   // Holds the greeting text (or error text) displayed in the label.

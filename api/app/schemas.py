@@ -25,6 +25,7 @@ class GreetingResponse(BaseModel):  # Defines the JSON structure returned to the
     )  # Closes the Field(...) definition.
 
 class UserData(BaseModel):
+    id: int = Field(..., examples=[1])
     name: str = Field(..., examples=["guha"])
     address: str = Field(..., examples=["hyd"])
 class CreateUserRequest(BaseModel):
@@ -46,3 +47,25 @@ class GetUsersResponse(BaseModel):
 class GetUsersByNameResponse(BaseModel):
     status: int = Field(..., examples=[200])
     data: list[UserData] = Field(default_factory=list)
+class GetUserByIdResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: UserData|None
+class DeleteUserByIdResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: UserData
+
+class UpdateUserRequest(BaseModel):
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=100
+    )
+    address: str | None = Field(
+        default=None,
+        min_length=5,
+        max_length=100
+    )
+
+class UpdateUserResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: UserData
