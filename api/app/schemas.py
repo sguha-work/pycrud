@@ -23,3 +23,26 @@ class GreetingResponse(BaseModel):  # Defines the JSON structure returned to the
         description="Greeting message generated for the supplied name.",  # Description shown in the OpenAPI docs.
         examples=["Hello Guha"],  # Example value shown in the OpenAPI docs.
     )  # Closes the Field(...) definition.
+
+class UserData(BaseModel):
+    name: str = Field(..., examples=["guha"])
+    address: str = Field(..., examples=["hyd"])
+class CreateUserRequest(BaseModel):
+    name: str = Field(
+        min_length = 1,
+        max_length = 100
+    )
+    address: str = Field(
+        min_length = 5,
+        max_length = 100
+    )
+class CreateUserResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: UserData
+
+class GetUsersResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: list[UserData] = Field(default_factory=list)
+class GetUsersByNameResponse(BaseModel):
+    status: int = Field(..., examples=[200])
+    data: list[UserData] = Field(default_factory=list)

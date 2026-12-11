@@ -1,5 +1,5 @@
 # Use a slim official Python image to keep the final image small.
-FROM python:3.12-slim
+FROM python:3.15.3-slim
 
 # Prevent Python from writing .pyc files into the container filesystem.
 ENV PYTHONDONTWRITEBYTECODE=1

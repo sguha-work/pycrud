@@ -7,6 +7,7 @@ from fastapi import FastAPI  # Core FastAPI class used to create the web applica
 from fastapi.middleware.cors import CORSMiddleware  # Middleware that lets browser apps on other origins call this API.
 
 from app.schemas import GreetingRequest, GreetingResponse  # Request/response models defined in schemas.py.
+from app.user_api import user_api 
 
 API_HOST: str = "0.0.0.0"  # Bind to all network interfaces so the API is reachable from outside a Docker container.
 API_PORT: int = 3001  # Port on which the API listens, as required by the project specification.
@@ -42,6 +43,6 @@ def greet(payload: GreetingRequest) -> GreetingResponse:  # FastAPI parses and v
     message = f"Hello {payload.name}"  # Builds the greeting text using the validated name from the request.
     return GreetingResponse(message=message)  # Wraps the text in the response model; FastAPI serializes it to JSON.
 
-
+user_api(app)
 if __name__ == "__main__":  # Executes only when the file is run directly (python -m app.main), not when imported.
     uvicorn.run("app.main:app", host=API_HOST, port=API_PORT)  # Starts the Uvicorn server on host 0.0.0.0 and port 3001.

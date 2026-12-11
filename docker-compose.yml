@@ -8,6 +8,8 @@ services:
     # Build the image from the Dockerfile located in the "api" folder.
     build:
       context: ./api
+    env_file:
+      - api/app/.env
     # Fixed image name so the built image is easy to identify.
     image: greeting-api
     # Fixed container name for easier use with "docker logs" / "docker exec".
