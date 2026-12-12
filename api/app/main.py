@@ -40,7 +40,7 @@ app.add_middleware(  # Registers the CORS middleware so browsers accept response
 )  # Closes the decorator call.
 def greet(payload: GreetingRequest) -> GreetingResponse:  # FastAPI parses and validates the JSON body into "payload".
     """Return a greeting such as {"message": "Hello Guha"} for the given name."""  # Docstring describing the handler.
-    message = f"Hello {payload.name}"  # Builds the greeting text using the validated name from the request.
+    message = f"Hello, hi {payload.name}"  # Builds the greeting text using the validated name from the request.
     return GreetingResponse(message=message)  # Wraps the text in the response model; FastAPI serializes it to JSON.
 
 user_api(app)

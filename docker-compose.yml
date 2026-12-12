@@ -11,9 +11,9 @@ services:
     env_file:
       - api/app/.env
     # Fixed image name so the built image is easy to identify.
-    image: greeting-api
+    image: pycrud-api
     # Fixed container name for easier use with "docker logs" / "docker exec".
-    container_name: greeting-api
+    container_name: pycrud-api
     # Map host port 3001 to container port 3001 (the browser calls the API through this port).
     ports:
       - "3001:3001"
@@ -46,9 +46,9 @@ services:
         # URL of the API as reachable from the user's BROWSER (host port 3001, not the internal Docker network).
         VITE_API_BASE_URL: "http://localhost:3001"
     # Fixed image name so the built image is easy to identify.
-    image: greeting-ui
+    image: pycrud-ui
     # Fixed container name for easier use with "docker logs" / "docker exec".
-    container_name: greeting-ui
+    container_name: pycrud-ui
     # Map host port 3000 to container port 3000 (open http://localhost:3000 in the browser).
     ports:
       - "3000:3000"

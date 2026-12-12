@@ -400,6 +400,12 @@ Run from the repository root:
 docker compose up --build
 ```
 
+
+```bash
+# Force recreation and clean up orphaned containers when rebuilding
+docker compose up -d --build --force-recreate --remove-orphans
+```
+
 Then open:
 
 - Greeting UI: <http://localhost:3000>
